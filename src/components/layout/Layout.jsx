@@ -6,6 +6,7 @@ import {
   ChevronDown,
   History,
   LayoutDashboard,
+  MailCheck,
   MonitorCheck,
   Menu,
   PlusCircle,
@@ -25,6 +26,7 @@ const navigation = [
   { label: 'Action centre', to: '/actions', icon: Sparkles },
   { label: 'Digital alerts', to: '/alerts', icon: BellRing },
   { label: 'Monitored sources', to: '/monitor', icon: MonitorCheck },
+  { label: 'Email exposure', to: '/email-exposure', icon: MailCheck },
 ];
 
 const titles = {
@@ -35,6 +37,7 @@ const titles = {
   '/actions': 'Action centre',
   '/alerts': 'Digital alerts',
   '/monitor': 'Monitored sources',
+  '/email-exposure': 'Email exposure',
   '/profile': 'Your profile',
 };
 
