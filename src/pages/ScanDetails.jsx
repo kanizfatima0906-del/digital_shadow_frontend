@@ -35,6 +35,7 @@ export default function ScanDetails() {
   const [previousId, setPreviousId] = useState('');
   const [loading, setLoading] = useState(true);
   const [comparing, setComparing] = useState(false);
+  const [updatingFindingId, setUpdatingFindingId] = useState('');
   const [error, setError] = useState('');
 
   const loadScan = async () => {
@@ -76,6 +77,32 @@ export default function ScanDetails() {
       setError('The selected scans could not be compared.');
     } finally {
       setComparing(false);
+    }
+  };
+
+  const updateFindingStatus = async (finding, status) => {
+    if (finding.status === status) return;
+    const previousStatus = finding.status || 'open';
+    setUpdatingFindingId(finding.id);
+    setError('');
+    setScan((current) => ({
+      ...current,
+      Findings: current.Findings.map((item) =>
+        item.id === finding.id ? { ...item, status } : item,
+      ),
+    }));
+    try {
+      await scanService.updateFindingStatus(finding.id, status);
+    } catch {
+      setScan((current) => ({
+        ...current,
+        Findings: current.Findings.map((item) =>
+          item.id === finding.id ? { ...item, status: previousStatus } : item,
+        ),
+      }));
+      setError('The finding status could not be updated.');
+    } finally {
+      setUpdatingFindingId('');
     }
   };
 
@@ -214,7 +241,8 @@ export default function ScanDetails() {
           ) : (
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {findings.map((finding) => (
-                <div key={finding.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 p-4">
+                <div key={finding.id} className="flex flex-col gap-3 rounded-xl border border-slate-100 p-4">
+                  <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-ink-950">
                       {categoryLabels[finding.category] || finding.category}
@@ -226,6 +254,23 @@ export default function ScanDetails() {
                   <code className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
                     {finding.maskedValue}
                   </code>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                      {finding.status || 'open'}
+                    </span>
+                    <select
+                      value={finding.status || 'open'}
+                      disabled={updatingFindingId === finding.id}
+                      onChange={(event) => updateFindingStatus(finding, event.target.value)}
+                      className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs text-ink-950 outline-none focus:border-brand-500"
+                      aria-label={`Update status for ${categoryLabels[finding.category] || finding.category}`}
+                    >
+                      <option value="open">Open</option>
+                      <option value="resolved">Resolved</option>
+                      <option value="dismissed">Dismissed</option>
+                    </select>
+                  </div>
                 </div>
               ))}
             </div>

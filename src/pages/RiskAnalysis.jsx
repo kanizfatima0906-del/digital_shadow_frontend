@@ -10,6 +10,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import { scanService } from '../services/scanService';
+import { timelineService } from '../services/timelineService';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import PageHeader from '../components/ui/PageHeader';
@@ -39,6 +40,7 @@ function average(values) {
 
 export default function RiskAnalysis() {
   const [scans, setScans] = useState([]);
+  const [timeline, setTimeline] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -46,7 +48,11 @@ export default function RiskAnalysis() {
     setLoading(true);
     setError('');
     try {
-      const { data } = await scanService.list();
+      const [scanResult, timelineResult] = await Promise.all([
+        scanService.list(),
+        timelineService.list({ limit: 100 }),
+      ]);
+      const { data } = scanResult;
       const details = await Promise.all(
         data.scans.map(async (scan) => {
           try {
@@ -62,6 +68,7 @@ export default function RiskAnalysis() {
         }),
       );
       setScans(details);
+      setTimeline(timelineResult.data.events);
     } catch {
       setError('Risk analysis could not be loaded. Please try again.');
     } finally {
@@ -86,6 +93,9 @@ export default function RiskAnalysis() {
   const highestScore = scoredScans.length
     ? Math.max(...scoredScans.map((scan) => scan.RiskAssessment.score))
     : null;
+  const latestFindings = latest?.Findings || [];
+  const unresolvedCount = latestFindings.filter((finding) => finding.status === 'open').length;
+  const resolvedCount = latestFindings.filter((finding) => finding.status === 'resolved').length;
 
   const categoryCounts = useMemo(() => {
     const counts = {};
@@ -126,7 +136,7 @@ export default function RiskAnalysis() {
       )}
 
       {loading ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {[0, 1, 2].map((item) => (
             <Card key={item} className="h-40 animate-pulse p-6">
               <div className="h-3 w-24 rounded bg-slate-100" />
@@ -149,7 +159,7 @@ export default function RiskAnalysis() {
         </Card>
       ) : (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <Card className="p-6">
               <div className="flex items-start justify-between">
                 <div>
@@ -163,6 +173,19 @@ export default function RiskAnalysis() {
                 </div>
                 <span className={`grid h-11 w-11 place-items-center rounded-xl ${latestRisk.soft} ${latestRisk.text}`}>
                   <Gauge size={20} />
+                </span>
+              </div>
+            </Card>
+
+            <Card className="p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-sm font-medium text-slate-500">Unresolved findings</p>
+                  <p className="mt-3 text-[2rem] font-bold tracking-[-0.04em] text-ink-950">{unresolvedCount}</p>
+                  <p className="mt-2 text-xs text-slate-400">{resolvedCount} resolved in latest review</p>
+                </div>
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint-100 text-emerald-700">
+                  <FileSearch size={20} />
                 </span>
               </div>
             </Card>
@@ -277,6 +300,39 @@ export default function RiskAnalysis() {
                 </p>
               </div>
             </div>
+          </Card>
+
+          <Card className="mt-5 p-6">
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="font-bold text-ink-950">Continuous timeline</h3>
+                <p className="mt-1 text-xs text-slate-400">Scans, alerts, and finding-status changes.</p>
+              </div>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+                {timeline.length} events
+              </span>
+            </div>
+            {timeline.length === 0 ? (
+              <p className="mt-5 text-sm text-slate-500">No timeline events have been recorded yet.</p>
+            ) : (
+              <div className="mt-5 divide-y divide-slate-100">
+                {timeline.slice(0, 12).map((event) => (
+                  <div key={event.id} className="flex gap-4 py-4">
+                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-sm font-semibold text-ink-950">{event.title}</p>
+                        <span className="text-[10px] uppercase tracking-[0.12em] text-slate-400">
+                          {event.eventType.replaceAll('-', ' ')}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-5 text-slate-500">{event.description}</p>
+                      <p className="mt-2 text-[10px] text-slate-400">{formatDate(event.createdAt)}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </Card>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
