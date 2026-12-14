@@ -18,6 +18,8 @@ import Card from '../components/ui/Card';
 import PageHeader from '../components/ui/PageHeader';
 import StatusMessage from '../components/common/StatusMessage';
 import { getFileExtension, validateSelectedFile } from '../utils/scanValidation';
+import { getLocalSourceIdentifier } from '../utils/sourceIdentity';
+import { useAuth } from '../context/AuthContext';
 
 const categoryLabels = {
   email: 'Email address',
@@ -28,6 +30,7 @@ const categoryLabels = {
 };
 
 export default function NewScan() {
+  const { user } = useAuth();
   const [file, setFile] = useState(null);
   const [findings, setFindings] = useState([]);
   const [analyzed, setAnalyzed] = useState(false);
@@ -85,7 +88,7 @@ export default function NewScan() {
         fileType: getFileExtension(file.name),
         findings,
         sourceType: 'local-file',
-        sourceIdentifier: file.name,
+        sourceIdentifier: getLocalSourceIdentifier(file, user.id),
       });
       navigate(`/scan/${data.scanId}`);
     } catch (err) {

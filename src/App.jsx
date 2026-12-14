@@ -9,6 +9,7 @@ import RiskAnalysis from './pages/RiskAnalysis';
 import ActionCentre from './pages/ActionCentre';
 import Profile from './pages/Profile';
 import Alerts from './pages/Alerts';
+import Monitor from './pages/Monitor';
 import Landing from './pages/Landing';
 import Layout from './components/layout/Layout';
 import LoadingScreen from './components/ui/LoadingScreen';
@@ -43,6 +44,7 @@ function AppRoutes() {
         <Route path="risk" element={<RiskAnalysis />} />
         <Route path="actions" element={<ActionCentre />} />
         <Route path="alerts" element={<Alerts />} />
+        <Route path="monitor" element={<Monitor />} />
         <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

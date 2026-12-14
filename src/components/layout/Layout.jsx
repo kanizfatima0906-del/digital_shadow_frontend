@@ -6,6 +6,7 @@ import {
   ChevronDown,
   History,
   LayoutDashboard,
+  MonitorCheck,
   Menu,
   PlusCircle,
   ScanLine,
@@ -23,6 +24,7 @@ const navigation = [
   { label: 'Risk analysis', to: '/risk', icon: ScanLine },
   { label: 'Action centre', to: '/actions', icon: Sparkles },
   { label: 'Digital alerts', to: '/alerts', icon: BellRing },
+  { label: 'Monitored sources', to: '/monitor', icon: MonitorCheck },
 ];
 
 const titles = {
@@ -32,6 +34,7 @@ const titles = {
   '/risk': 'Risk analysis',
   '/actions': 'Action centre',
   '/alerts': 'Digital alerts',
+  '/monitor': 'Monitored sources',
   '/profile': 'Your profile',
 };
 
