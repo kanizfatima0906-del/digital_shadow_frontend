@@ -1,3 +1,5 @@
+import { maskValue } from './masking.js';
+
 const PATTERNS = [
   { category: 'email', regex: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, confidence: 0.95, severity: 10 },
   { category: 'phone', regex: /\b(?:\+?\d{1,3}[-.\s]?)?(?:\d{10}|\d{3}[-.\s]\d{3}[-.\s]\d{4})\b/g, confidence: 0.75, severity: 15 },
@@ -20,5 +22,4 @@ export function detectPatterns(text) {
   });
   return findings;
 }
-import { maskValue } from './masking';
 

@@ -88,7 +88,7 @@ export default function Login() {
             <button
               type="button"
               onClick={() => setShowPassword((value) => !value)}
-              className="grid h-8 w-8 place-items-center rounded-lg hover:bg-slate-100 hover:text-ink-950"
+              className="grid h-8 w-8 place-items-center rounded-lg hover:bg-white/10 hover:text-cyan-300"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -101,9 +101,9 @@ export default function Login() {
           Sign in <ArrowRight size={17} />
         </Button>
       </form>
-      <p className="mt-7 text-center text-sm text-slate-500">
+      <p className="mt-7 text-center text-sm text-slate-400">
         New to Digital Shadow?{' '}
-        <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-500">
+        <Link to="/register" className="font-semibold text-cyan-400 hover:text-cyan-300">
           Create your account
         </Link>
       </p>

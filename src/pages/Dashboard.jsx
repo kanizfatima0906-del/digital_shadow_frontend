@@ -8,7 +8,6 @@ import {
   FolderClock,
   Plus,
   RefreshCw,
-  ShieldCheck,
   Sparkles,
   TriangleAlert,
 } from 'lucide-react';
@@ -18,16 +17,18 @@ import { useAuth } from '../context/AuthContext';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import PageHeader from '../components/ui/PageHeader';
+import ScoreGauge from '../components/ui/ScoreGauge';
 import StatCard from '../components/ui/StatCard';
 import StatusMessage from '../components/common/StatusMessage';
 import { formatDate } from '../utils/formatters';
 
 const riskStyles = {
-  none: { label: 'No scan yet', color: 'bg-slate-300', text: 'text-slate-500', soft: 'bg-slate-100' },
-  low: { label: 'Low exposure', color: 'bg-emerald-500', text: 'text-emerald-700', soft: 'bg-emerald-50' },
-  medium: { label: 'Moderate exposure', color: 'bg-amber-500', text: 'text-amber-700', soft: 'bg-amber-50' },
-  high: { label: 'High exposure', color: 'bg-coral-500', text: 'text-coral-500', soft: 'bg-coral-100' },
-  critical: { label: 'Critical exposure', color: 'bg-red-600', text: 'text-red-700', soft: 'bg-red-50' },
+  none: { label: 'No scan yet', color: 'bg-slate-600', text: 'text-slate-300', soft: 'border border-white/10 bg-white/[0.06]' },
+  low: { label: 'Low exposure', color: 'bg-gradient-to-r from-emerald-400 to-cyan-400', text: 'text-emerald-300', soft: 'border border-emerald-400/25 bg-emerald-500/15' },
+  medium: { label: 'Moderate exposure', color: 'bg-gradient-to-r from-amber-400 to-orange-400', text: 'text-amber-300', soft: 'border border-amber-400/25 bg-amber-500/15' },
+  moderate: { label: 'Moderate exposure', color: 'bg-gradient-to-r from-amber-400 to-orange-400', text: 'text-amber-300', soft: 'border border-amber-400/25 bg-amber-500/15' },
+  high: { label: 'High exposure', color: 'bg-gradient-to-r from-rose-500 to-violet-500', text: 'text-rose-300', soft: 'border border-rose-400/25 bg-rose-500/15' },
+  critical: { label: 'Critical exposure', color: 'bg-gradient-to-r from-red-500 to-rose-500', text: 'text-red-300', soft: 'border border-red-400/35 bg-red-500/20' },
 };
 
 function getRiskStyle(level) {
@@ -103,7 +104,7 @@ export default function Dashboard() {
       />
 
       {error && (
-        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-red-400/35 bg-red-500/15 p-4 sm:flex-row sm:items-center sm:justify-between">
           <StatusMessage message={error} type="error" className="border-0 bg-transparent p-0" />
           <Button
             variant="secondary"
@@ -119,20 +120,20 @@ export default function Dashboard() {
 
       {loading ? (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {[0, 1, 2].map((item) => (
+          {[0, 1, 2, 3].map((item) => (
             <Card key={item} className="h-36 animate-pulse p-6">
-              <div className="h-3 w-24 rounded bg-slate-100" />
-              <div className="mt-5 h-8 w-16 rounded bg-slate-100" />
+              <div className="h-3 w-24 rounded bg-white/10" />
+              <div className="mt-5 h-8 w-16 rounded bg-white/10" />
             </Card>
           ))}
         </div>
       ) : (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
-              label="Local scans"
+              label="Total reviews"
               value={summary?.totalScans ?? 0}
-              detail="Files reviewed in your workspace"
+              detail="Reviews completed in your workspace"
               icon={FolderClock}
               tone="brand"
             />
@@ -146,9 +147,13 @@ export default function Dashboard() {
             <StatCard
               label="Open actions"
               value={summary?.openRecommendations ?? 0}
-              detail="Recommendations waiting for review"
+              detail={
+                summary?.urgentRecommendations > 0
+                  ? `${summary.urgentRecommendations} urgent or high priority`
+                  : 'Recommendations waiting for review'
+              }
               icon={Sparkles}
-              tone="slate"
+              tone={summary?.urgentRecommendations > 0 ? 'coral' : 'slate'}
             />
             <StatCard
               label="Open alerts"
@@ -161,23 +166,24 @@ export default function Dashboard() {
 
           <div className="mt-5 grid gap-5 xl:grid-cols-[1.45fr_0.55fr]">
             <Card className="overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
+              <div className="pointer-events-none h-[1.5px] w-full bg-gradient-to-r from-cyan-400/60 via-blue-400/30 to-violet-500/60" />
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
                 <div>
-                  <h3 className="font-bold text-ink-950">Recent scans</h3>
+                  <h3 className="font-bold text-white">Recent scans</h3>
                   <p className="mt-1 text-xs text-slate-400">Your latest local file reviews</p>
                 </div>
-                <Link to="/history" className="text-sm font-semibold text-brand-600 hover:text-brand-500">
+                <Link to="/history" className="text-sm font-semibold text-cyan-400 hover:text-cyan-300">
                   View all
                 </Link>
               </div>
 
               {scans.length === 0 ? (
                 <div className="px-6 py-12 text-center">
-                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-100 text-brand-600">
+                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
                     <FileSearch size={22} />
                   </span>
-                  <h4 className="mt-4 font-bold text-ink-950">Your first scan starts here</h4>
-                  <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                  <h4 className="mt-4 font-bold text-white">Your first scan starts here</h4>
+                  <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-400">
                     Choose a file to check for likely exposure patterns. Your file stays on this device.
                   </p>
                   <Link to="/scan" className="mt-5 inline-block">
@@ -185,20 +191,20 @@ export default function Dashboard() {
                   </Link>
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-white/[0.07]">
                   {scans.slice(0, 5).map((scan) => {
                     const scanRiskStyle = getRiskStyle(scan.RiskAssessment?.riskLevel);
                     return (
                       <Link
                         key={scan.id}
                         to={`/scan/${scan.id}`}
-                        className="flex items-center gap-4 px-5 py-4 transition hover:bg-slate-50 sm:px-6"
+                        className="flex items-center gap-4 px-5 py-4 transition hover:bg-white/[0.04] sm:px-6"
                       >
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-500">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-cyan-300">
                           <FileSearch size={18} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-ink-950">{scan.fileName}</span>
+                          <span className="block truncate text-sm font-semibold text-white">{scan.fileName}</span>
                           <span className="mt-1 block text-xs text-slate-400">{formatDate(scan.scannedAt)}</span>
                         </span>
                         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${scanRiskStyle.soft} ${scanRiskStyle.text}`}>
@@ -212,19 +218,42 @@ export default function Dashboard() {
             </Card>
 
             <div className="grid gap-5">
-              <Card className="overflow-hidden p-6">
-                <div className="flex items-center justify-between">
+              <Card className="relative overflow-hidden p-6">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-cyan-400/70 via-violet-400/50 to-transparent" />
+                <svg
+                  viewBox="0 0 180 180"
+                  className="pointer-events-none -right-8 -top-8 absolute h-44 w-44 opacity-25"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="90" cy="90" r="66" stroke="url(#globeGrad)" strokeWidth="1.2" />
+                  <ellipse cx="90" cy="90" rx="34" ry="66" stroke="url(#globeGrad)" strokeWidth="1" />
+                  <ellipse cx="90" cy="90" rx="66" ry="26" stroke="url(#globeGrad)" strokeWidth="1" />
+                  <line x1="24" y1="90" x2="156" y2="90" stroke="rgba(34,211,238,0.45)" strokeWidth="0.9" strokeDasharray="3 3" />
+                  <line x1="90" y1="24" x2="90" y2="156" stroke="rgba(139,92,246,0.45)" strokeWidth="0.9" strokeDasharray="3 3" />
+                  <circle cx="118" cy="64" r="3" fill="#14f1d9" />
+                  <circle cx="62" cy="108" r="2.5" fill="#a78bfa" />
+                  <defs>
+                    <linearGradient id="globeGrad" x1="24" y1="24" x2="156" y2="156" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#22d3ee" />
+                      <stop offset="100%" stopColor="#8b5cf6" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div className="relative flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-medium text-slate-500">Latest risk score</p>
-                    <p className="mt-2 text-3xl font-bold tracking-[-0.04em] text-ink-950">
+                    <p className="text-sm font-medium text-slate-400">Latest risk score</p>
+                    <p className="mt-2 text-3xl font-bold tracking-[-0.04em] text-white">
                       {summary?.latestRiskScore ?? '—'}
                     </p>
                   </div>
-                  <span className={`grid h-12 w-12 place-items-center rounded-2xl ${riskStyle.soft} ${riskStyle.text}`}>
-                    <ShieldCheck size={23} />
-                  </span>
+                  <ScoreGauge
+                    score={summary?.latestRiskScore}
+                    level={summary?.latestRiskLevel}
+                    size={80}
+                  />
                 </div>
-                <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
                   <div
                     className={`h-full rounded-full ${riskStyle.color}`}
                     style={{ width: `${Math.min(summary?.latestRiskScore || 0, 100)}%` }}
@@ -238,14 +267,14 @@ export default function Dashboard() {
                 </div>
               </Card>
 
-              <Card className="relative overflow-hidden bg-ink-950 p-6 text-white">
-                <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full border border-white/[0.06]" />
+              <Card className="cyber-panel-violet cyber-scanline relative overflow-hidden p-6 text-white">
+                <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full border border-violet-400/20" />
                 <div className="relative">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-mint-500/15 text-mint-500">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-emerald-400/35 bg-emerald-500/15 text-emerald-300 shadow-[0_0_16px_rgba(20,241,217,0.2)]">
                     <CheckCircle2 size={20} />
                   </span>
-                  <h3 className="mt-5 font-bold">Private by design</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                  <h3 className="mt-5 font-bold text-white">Private by design</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">
                     Original file contents never leave your browser. Only masked metadata is stored.
                   </p>
                 </div>

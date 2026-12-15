@@ -43,7 +43,7 @@ export default function EmailExposure() {
 
   const latest = history[0];
   const providerName = latest?.provider || 'Configured provider';
-  const hasExposure = useMemo(
+  useMemo(
     () => history.some((check) => check.exposureCount > 0),
     [history],
   );
@@ -93,11 +93,11 @@ export default function EmailExposure() {
       <div className="grid gap-5 xl:grid-cols-[1fr_0.85fr]">
         <Card className="p-6">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-100 text-brand-600">
+            <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
               <Mail size={20} />
             </span>
             <div>
-              <h2 className="font-bold text-ink-950">Run an email check</h2>
+              <h2 className="font-bold text-white">Run an email check</h2>
               <p className="mt-1 text-xs text-slate-400">The email is sent only to the configured provider.</p>
             </div>
           </div>
@@ -113,15 +113,15 @@ export default function EmailExposure() {
               placeholder="you@example.com"
             />
 
-            <div className="rounded-xl border border-coral-100 bg-coral-100/40 p-4">
+            <div className="rounded-xl border border-rose-400/25 bg-rose-500/[0.08] p-4">
               <label className="flex cursor-pointer items-start gap-3">
                 <input
                   type="checkbox"
                   checked={consent}
                   onChange={(event) => setConsent(event.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-600"
+                  className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#050811] accent-cyan-400"
                 />
-                <span className="text-xs leading-5 text-slate-600">
+                <span className="text-xs leading-5 text-slate-300">
                   I consent to sending this email address to the configured exposure provider.
                   Provider results are not proof of identity theft or account compromise.
                 </span>
@@ -136,21 +136,21 @@ export default function EmailExposure() {
 
         <Card className="p-6">
           <div className="flex items-start gap-4">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-100 text-emerald-700">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
               <ShieldCheck size={20} />
             </span>
             <div>
-              <h2 className="font-bold text-ink-950">Privacy boundary</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <h2 className="font-bold text-white">Privacy boundary</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-400">
                 The server stores a hashed email identifier and masked display value.
                 The configured provider receives the email only after consent.
               </p>
             </div>
           </div>
-          <div className="mt-6 rounded-xl border border-slate-100 bg-slate-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Provider</p>
-            <p className="mt-2 text-sm font-bold text-ink-950">{providerName}</p>
-            <p className="mt-2 text-xs leading-5 text-slate-500">
+          <div className="mt-6 rounded-xl border border-white/10 bg-[#070c17]/80 p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-cyan-400/80">Provider</p>
+            <p className="mt-2 text-sm font-bold text-white">{providerName}</p>
+            <p className="mt-2 text-xs leading-5 text-slate-400">
               Review the provider's privacy policy before using a production provider.
             </p>
           </div>
@@ -158,9 +158,9 @@ export default function EmailExposure() {
       </div>
 
       <Card className="mt-5 overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
           <div>
-            <h2 className="font-bold text-ink-950">Recent checks</h2>
+            <h2 className="font-bold text-white">Recent checks</h2>
             <p className="mt-1 text-xs text-slate-400">Provider results are stored without the raw email.</p>
           </div>
           <Button variant="secondary" size="sm" onClick={loadHistory} loading={loading}>
@@ -172,26 +172,34 @@ export default function EmailExposure() {
           <div className="p-6 text-sm text-slate-400">Loading email checks...</div>
         ) : history.length === 0 ? (
           <div className="px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-ink-950">No email checks yet</p>
+            <p className="text-sm font-semibold text-white">No email checks yet</p>
             <p className="mt-2 text-xs text-slate-400">Run your first consented provider check above.</p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-white/[0.07]">
             {history.map((check) => (
-              <div key={check.id} className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div key={check.id} className="flex flex-col gap-4 px-6 py-5 transition hover:bg-white/[0.02] sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${check.exposureCount > 0 ? 'bg-coral-100 text-coral-500' : 'bg-mint-100 text-emerald-700'}`}>
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
+                    check.exposureCount > 0
+                      ? 'border border-rose-400/30 bg-rose-500/15 text-rose-300'
+                      : 'border border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
+                  }`}>
                     {check.exposureCount > 0 ? <AlertTriangle size={18} /> : <CheckCircle2 size={18} />}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-ink-950">{check.maskedEmail}</p>
+                    <p className="text-sm font-bold text-white">{check.maskedEmail}</p>
                     <p className="mt-1 text-xs text-slate-400">
                       {check.exposureCount} provider exposure{check.exposureCount === 1 ? '' : 's'} · {check.provider}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">{formatDate(check.checkedAt)}</p>
+                    <p className="mt-1 text-xs text-slate-500">{formatDate(check.checkedAt)}</p>
                   </div>
                 </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-semibold ${check.exposureCount > 0 ? 'bg-coral-100 text-coral-500' : 'bg-mint-100 text-emerald-700'}`}>
+                <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                  check.exposureCount > 0
+                    ? 'border border-rose-400/30 bg-rose-500/15 text-rose-300'
+                    : 'border border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
+                }`}>
                   {check.exposureCount > 0 ? 'Review needed' : 'No records reported'}
                 </span>
               </div>

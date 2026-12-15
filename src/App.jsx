@@ -11,6 +11,8 @@ import Profile from './pages/Profile';
 import Alerts from './pages/Alerts';
 import Monitor from './pages/Monitor';
 import EmailExposure from './pages/EmailExposure';
+import UrlSafety from './pages/UrlSafety';
+import BrowserSecurity from './pages/BrowserSecurity';
 import Landing from './pages/Landing';
 import Layout from './components/layout/Layout';
 import LoadingScreen from './components/ui/LoadingScreen';
@@ -47,6 +49,8 @@ function AppRoutes() {
         <Route path="alerts" element={<Alerts />} />
         <Route path="monitor" element={<Monitor />} />
         <Route path="email-exposure" element={<EmailExposure />} />
+        <Route path="url-safety" element={<UrlSafety />} />
+        <Route path="browser-security" element={<BrowserSecurity />} />
         <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

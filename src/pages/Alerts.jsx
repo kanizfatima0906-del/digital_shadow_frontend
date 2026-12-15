@@ -22,10 +22,10 @@ const filters = [
 ];
 
 const severityStyles = {
-  critical: { label: 'Critical', text: 'text-red-700', soft: 'bg-red-50' },
-  high: { label: 'High', text: 'text-coral-500', soft: 'bg-coral-100' },
-  medium: { label: 'Medium', text: 'text-amber-700', soft: 'bg-amber-50' },
-  low: { label: 'Low', text: 'text-emerald-700', soft: 'bg-emerald-50' },
+  critical: { label: 'Critical', text: 'text-red-300', soft: 'border border-red-400/35 bg-red-500/20' },
+  high: { label: 'High', text: 'text-rose-300', soft: 'border border-rose-400/30 bg-rose-500/15' },
+  medium: { label: 'Medium', text: 'text-amber-300', soft: 'border border-amber-400/30 bg-amber-500/15' },
+  low: { label: 'Low', text: 'text-emerald-300', soft: 'border border-emerald-400/30 bg-emerald-500/15' },
 };
 
 export default function Alerts() {
@@ -109,7 +109,7 @@ export default function Alerts() {
       />
 
       {error && (
-        <div className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 p-4">
+        <div className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-red-400/35 bg-red-500/15 p-4">
           <StatusMessage message={error} type="error" className="border-0 bg-transparent p-0" />
           <Button variant="secondary" size="sm" onClick={loadAlerts} loading={loading}>
             Try again
@@ -120,15 +120,15 @@ export default function Alerts() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         {[
-          { label: 'Open alerts', value: counts.open, icon: ShieldAlert, tone: 'bg-coral-100 text-coral-500' },
-          { label: 'Resolved', value: counts.resolved, icon: CheckCircle2, tone: 'bg-mint-100 text-emerald-700' },
-          { label: 'Dismissed', value: counts.dismissed, icon: XCircle, tone: 'bg-slate-100 text-slate-500' },
+          { label: 'Open alerts', value: counts.open, icon: ShieldAlert, tone: 'border border-rose-400/30 bg-rose-500/15 text-rose-300' },
+          { label: 'Resolved', value: counts.resolved, icon: CheckCircle2, tone: 'border border-emerald-400/30 bg-emerald-500/15 text-emerald-300' },
+          { label: 'Dismissed', value: counts.dismissed, icon: XCircle, tone: 'border border-white/10 bg-white/[0.06] text-slate-300' },
         ].map(({ label, value, icon: Icon, tone }) => (
           <Card key={label} className="p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-500">{label}</p>
-                <p className="mt-2 text-2xl font-bold text-ink-950">{value}</p>
+                <p className="text-sm font-medium text-slate-400">{label}</p>
+                <p className="mt-2 text-2xl font-bold text-white">{value}</p>
               </div>
               <span className={`grid h-10 w-10 place-items-center rounded-xl ${tone}`}>
                 <Icon size={19} />
@@ -147,12 +147,12 @@ export default function Alerts() {
               onClick={() => setFilter(item.value)}
               className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                 filter === item.value
-                  ? 'bg-ink-950 text-white'
-                  : 'text-slate-500 hover:bg-slate-50 hover:text-ink-950'
+                  ? 'border border-cyan-400/40 bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-white shadow-[0_0_16px_rgba(34,211,238,0.14)]'
+                  : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
               }`}
             >
               {item.label}
-              <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] ${filter === item.value ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-500'}`}>
+              <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] ${filter === item.value ? 'bg-white/15 text-cyan-200' : 'bg-white/[0.06] text-slate-400'}`}>
                 {counts[item.value]}
               </span>
             </button>
@@ -164,20 +164,20 @@ export default function Alerts() {
         <div className="mt-5 grid gap-4">
           {[0, 1].map((item) => (
             <Card key={item} className="h-44 animate-pulse p-6">
-              <div className="h-3 w-20 rounded bg-slate-100" />
-              <div className="mt-5 h-5 w-2/3 rounded bg-slate-100" />
+              <div className="h-3 w-20 rounded bg-white/10" />
+              <div className="mt-5 h-5 w-2/3 rounded bg-white/10" />
             </Card>
           ))}
         </div>
       ) : visibleAlerts.length === 0 ? (
         <Card className="mt-5 px-6 py-14 text-center">
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-100 text-brand-600">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
             <AlertTriangle size={23} />
           </span>
-          <h3 className="mt-5 text-lg font-bold text-ink-950">
+          <h3 className="mt-5 text-lg font-bold text-white">
             {filter === 'open' ? 'No open alerts' : `No ${filter} alerts`}
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
             {filter === 'open'
               ? 'Run the same local source again to compare it with the previous review.'
               : `Alerts marked ${filter} will appear here.`}
@@ -202,13 +202,13 @@ export default function Alerts() {
                     </span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-bold text-ink-950">{alert.title}</h3>
+                        <h3 className="font-bold text-white">{alert.title}</h3>
                         <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${severity.soft} ${severity.text}`}>
                           {severity.label}
                         </span>
                       </div>
-                      <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">{alert.description}</p>
-                      <p className="mt-3 text-xs text-slate-400">Detected {formatDate(alert.createdAt)}</p>
+                      <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">{alert.description}</p>
+                      <p className="mt-3 text-xs text-slate-500">Detected {formatDate(alert.createdAt)}</p>
                     </div>
                   </div>
                   <div className="flex shrink-0 gap-2">

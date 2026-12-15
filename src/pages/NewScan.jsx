@@ -111,8 +111,8 @@ export default function NewScan() {
         <Card className="p-5 sm:p-7">
           <form onSubmit={analyze}>
             <div className="mb-6">
-              <h2 className="text-lg font-bold text-ink-950">Choose a file</h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <h2 className="text-lg font-bold text-white">Choose a file</h2>
+              <p className="mt-1 text-sm text-slate-400">
                 The selected file is read locally by your browser.
               </p>
             </div>
@@ -141,12 +141,12 @@ export default function NewScan() {
         <div className="grid gap-5">
           <Card className="p-6">
             <div className="flex items-start gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-100 text-emerald-700">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
                 <FileLock2 size={20} />
               </span>
               <div>
-                <h3 className="font-bold text-ink-950">Privacy boundary</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <h3 className="font-bold text-white">Privacy boundary</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400">
                   Your file contents are processed inside this browser session. Raw matched values are not included in API requests.
                 </p>
               </div>
@@ -155,12 +155,12 @@ export default function NewScan() {
 
           <Card className="p-6">
             <div className="flex items-start gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-600">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
                 <ShieldCheck size={20} />
               </span>
               <div>
-                <h3 className="font-bold text-ink-950">What happens next</h3>
-                <ul className="mt-3 space-y-3 text-sm text-slate-500">
+                <h3 className="font-bold text-white">What happens next</h3>
+                <ul className="mt-3 space-y-3 text-sm text-slate-400">
                   {[
                     'Potential patterns are detected',
                     'Matched values are masked',
@@ -168,7 +168,7 @@ export default function NewScan() {
                     'Practical recommendations are generated',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-mint-500" />
+                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-cyan-400" />
                       {item}
                     </li>
                   ))}
@@ -177,12 +177,12 @@ export default function NewScan() {
             </div>
           </Card>
 
-          <Card className="border-coral-100 bg-coral-100/40 p-6">
+          <Card className="border-rose-400/25 bg-rose-500/[0.08] p-6">
             <div className="flex items-start gap-3">
-              <EyeOff size={19} className="mt-0.5 shrink-0 text-coral-500" />
+              <EyeOff size={19} className="mt-0.5 shrink-0 text-rose-300" />
               <div>
-                <h3 className="text-sm font-bold text-ink-950">Potential, not confirmed</h3>
-                <p className="mt-2 text-xs leading-5 text-slate-500">
+                <h3 className="text-sm font-bold text-white">Potential, not confirmed</h3>
+                <p className="mt-2 text-xs leading-5 text-slate-300">
                   Findings are likely exposure patterns. Review context before taking action.
                 </p>
               </div>
@@ -195,44 +195,49 @@ export default function NewScan() {
         <Card className="mt-5 p-5 sm:p-7">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold text-ink-950">Masked preview</h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <h2 className="text-lg font-bold text-white">Masked preview</h2>
+              <p className="mt-1 text-sm text-slate-400">
                 {findings.length} potential finding{findings.length === 1 ? '' : 's'} detected.
               </p>
             </div>
-            <LockKeyhole size={20} className="text-slate-400" />
+            <LockKeyhole size={20} className="text-cyan-400" />
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {findings.slice(0, 8).map((finding, index) => (
-              <div key={`${finding.category}-${index}`} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+              <div key={`${finding.category}-${index}`} className="flex items-center justify-between rounded-xl border border-white/10 bg-[#070c17]/80 p-4">
                 <div>
-                  <p className="text-sm font-semibold text-ink-950">
+                  <p className="text-sm font-semibold text-white">
                     {categoryLabels[finding.category] || finding.category}
                   </p>
                   <p className="mt-1 text-xs text-slate-400">
                     {Math.round(finding.confidence * 100)}% confidence
                   </p>
                 </div>
-                <code className="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+                <code className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-200">
                   {finding.maskedValue}
                 </code>
               </div>
             ))}
           </div>
+          {findings.length > 8 && (
+            <p className="mt-3 text-xs text-slate-400">
+              Showing 8 of {findings.length} masked findings. All {findings.length} will be included when saved.
+            </p>
+          )}
 
-          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="mt-6 rounded-xl border border-white/12 bg-[#070c17]/80 p-4">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
                 checked={confirmed}
                 onChange={(event) => setConfirmed(event.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-600"
+                className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#050811] accent-cyan-400"
               />
               <span>
-                <span className="block text-sm font-semibold text-ink-950">
+                <span className="block text-sm font-semibold text-white">
                   Submit only masked metadata
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-slate-500">
+                <span className="mt-1 block text-xs leading-5 text-slate-400">
                   The API receives file metadata and masked finding values, never the original file content.
                 </span>
               </span>

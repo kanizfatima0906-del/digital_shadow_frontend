@@ -8,11 +8,11 @@ export default function Button({
   ...props
 }) {
   const variants = {
-    primary: 'bg-ink-950 text-white hover:bg-ink-800 shadow-[0_8px_24px_rgba(16,24,40,0.14)]',
-    brand: 'bg-brand-600 text-white hover:bg-brand-500 shadow-[0_8px_24px_rgba(70,86,217,0.22)]',
-    secondary: 'border border-slate-200 bg-white text-ink-900 hover:border-slate-300 hover:bg-slate-50',
-    ghost: 'text-slate-600 hover:bg-slate-100 hover:text-ink-900',
-    danger: 'bg-red-600 text-white hover:bg-red-500',
+    primary: 'border border-cyan-400/40 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-violet-500/25 text-white hover:border-cyan-300/70 hover:from-cyan-500/30 hover:to-violet-500/35 shadow-[0_0_24px_rgba(34,211,238,0.16)]',
+    brand: 'bg-gradient-to-r from-cyan-500 to-violet-500 text-slate-950 font-bold hover:from-cyan-400 hover:to-violet-400 shadow-[0_0_26px_rgba(20,241,217,0.28)]',
+    secondary: 'border border-white/12 bg-white/[0.04] text-slate-200 hover:border-cyan-400/35 hover:bg-cyan-500/10 hover:text-white',
+    ghost: 'text-slate-400 hover:bg-white/[0.06] hover:text-cyan-300',
+    danger: 'border border-red-400/35 bg-red-500/20 text-red-200 hover:bg-red-500/30',
   };
   const sizes = {
     sm: 'h-9 px-3 text-sm',
@@ -22,7 +22,7 @@ export default function Button({
 
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050811] disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={disabled || loading}
       {...props}
     >

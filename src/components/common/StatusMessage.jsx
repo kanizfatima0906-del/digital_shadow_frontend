@@ -3,9 +3,9 @@ import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
 export default function StatusMessage({ message, type = 'info', className = '' }) {
   if (!message) return null;
   const styles = {
-    error: 'border-red-200 bg-red-50 text-red-700',
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    info: 'border-brand-100 bg-brand-100/60 text-brand-600',
+    error: 'border-red-400/35 bg-red-500/15 text-red-200',
+    success: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
+    info: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
   };
   const Icon = type === 'error' ? AlertCircle : type === 'success' ? CheckCircle2 : Info;
 
